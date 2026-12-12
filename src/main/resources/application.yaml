@@ -1,0 +1,75 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: chatapp-backend
+
+  web:
+    error:
+      include-message: never
+      include-stacktrace: never
+
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/chatapp}
+    username: ${SPRING_DATASOURCE_USERNAME:ishan}
+    password: ${SPRING_DATASOURCE_PASSWORD:ishan6354}
+
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:20}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      connection-timeout: 3000
+
+  jpa:
+    open-in-view: false
+
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        order_updates: true
+        order_inserts: true
+
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      timeout: 2s
+
+      repositories:
+        enabled: false
+
+  jackson:
+    default-property-inclusion: non_null
+
+chatapp:
+  security:
+    jwt-secret: ${CHATAPP_JWT_SECRET:change-this-develpment-secret-to-atleast-32-bytes}
+    access-token-ttl: 7d
+
+  messaging:
+    realtime-channel: ${CHATAPP_REALTIME_CHANNEL:chatapp:realtime}
+    stream-key: chatapp:message-events
+    consumer-group: chatapp-delivery
+    consumer-name: ${HOSTNAME:local-worker}
+    outbox-poll-delay-ms: 100
+    delivery-poll-delay-ms: 100
+
+  presence:
+    ttl: 30s
+
+  websocket:
+    allow-origins: ${CHATAPP_ALLOWED_ORIGINS:http://localhost:4173,http://localhost:4200}
+
+  rate-limit:
+    messages-per-minute: ${CHATAPP_RATE_LIMIT_MESSAGES_PER_MINUTE:60}

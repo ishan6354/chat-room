@@ -1,0 +1,16 @@
+{
+    "Servers":{
+        "1":{
+            "Name" : "postgres",
+            "Group" : "Servers",
+            "Host" : "postgres",
+            "Port" : 5432,
+            "Username" : "ishan",
+            "Password" : "ishan6354",
+            "SSLMode" : "prefer",
+            "MaintenanceDB" : "chatapp",
+            "Shared" : false,
+            "Comment" : "Chatapp database server"
+        }
+    }
+}

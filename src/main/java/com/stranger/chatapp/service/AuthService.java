@@ -5,12 +5,14 @@ import com.stranger.chatapp.api.dto.AuthResponse;
 import com.stranger.chatapp.api.dto.LoginRequest;
 import com.stranger.chatapp.api.dto.RegisterRequest;
 import com.stranger.chatapp.domain.UserAccount;
+import com.stranger.chatapp.exception.ConflictException;
+import com.stranger.chatapp.exception.ForbiddenException;
 import com.stranger.chatapp.repository.UserAccountRepository;
 import com.stranger.chatapp.security.JwtService;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Map;
 

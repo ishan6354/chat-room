@@ -3,7 +3,9 @@ package com.stranger.chatapp.domain;
 import jakarta.persistence.*;
 import jdk.jfr.Enabled;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.Instant;
 import java.util.Locale;
@@ -12,6 +14,7 @@ import java.util.UUID;
 @Entity
 @Table(name = "users")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Getter
 public class UserAccount {
     @Id
     private UUID id;

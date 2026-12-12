@@ -9,11 +9,11 @@ databaseChangeLog:
             splitStatements: true
             stripComments: true
   - changeSet:
-      id: 003-create-audit-schema
+      id: 002
       author: default
       changes:
         - sqlFile:
-            path: db/changelog/003-create-audit-events-schema.sql
+            path: db/changelog/003-create-audit-event-schema.sql
             relativeToChangelogFile: false
             splitStatements: true
             stripComments: true

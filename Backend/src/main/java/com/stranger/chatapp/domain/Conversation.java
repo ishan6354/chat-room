@@ -1,5 +1,6 @@
 package com.stranger.chatapp.domain;
 
+import com.stranger.chatapp.domain.enums.ConversationType;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;

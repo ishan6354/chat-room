@@ -27,21 +27,21 @@ databaseChangeLog:
             splitStatements: true
             stripComments: true
   - changeSet:
-      id: 005-create-messages-schema
-      author: chathub
+      id: 004
+      author: default
       changes:
         - sqlFile:
-            path: db/changelog/005-create-messages-schema.sql
+            path: db/changelog/004-create-messages-schema.sql
             relativeToChangelogFile: false
             splitStatements: true
             stripComments: true
 
   - changeSet:
-      id: 007-create-message-receipts-schema
-      author: chathub
+      id: 005
+      author: default
       changes:
         - sqlFile:
-            path: db/changelog/007-create-message-receipts-schema.sql
+            path: db/changelog/005-create-message-receipts-schema.sql
             relativeToChangelogFile: false
             splitStatements: true
             stripComments: true

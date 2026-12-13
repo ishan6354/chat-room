@@ -1,4 +1,4 @@
-package com.stranger.chatapp.domain;
+package com.stranger.chatapp.domain.enums;
 
 public enum ConversationType {
     DIRECT,

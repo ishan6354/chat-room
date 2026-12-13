@@ -1,6 +1,6 @@
 package com.stranger.chatapp.api.dto;
 
-import com.stranger.chatapp.domain.MemberRole;
+import com.stranger.chatapp.domain.enums.MemberRole;
 import jakarta.validation.constraints.NotNull;
 
 import java.util.UUID;

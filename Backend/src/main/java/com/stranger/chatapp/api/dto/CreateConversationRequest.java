@@ -1,7 +1,7 @@
 package com.stranger.chatapp.api.dto;
 
 
-import com.stranger.chatapp.domain.ConversationType;
+import com.stranger.chatapp.domain.enums.ConversationType;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;

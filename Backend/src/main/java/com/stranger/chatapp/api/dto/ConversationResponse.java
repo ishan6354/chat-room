@@ -2,7 +2,7 @@ package com.stranger.chatapp.api.dto;
 
 
 
-import com.stranger.chatapp.domain.ConversationType;
+import com.stranger.chatapp.domain.enums.ConversationType;
 
 import java.time.Instant;
 import java.util.List;

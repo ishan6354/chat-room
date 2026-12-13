@@ -46,29 +46,29 @@ databaseChangeLog:
             splitStatements: true
             stripComments: true
   - changeSet:
-      id: 008-create-user-blocks-schema
-      author: chathub
+      id: 006
+      author: default
       changes:
         - sqlFile:
-            path: db/changelog/008-create-user-blocks-schema.sql
+            path: db/changelog/006-create-user-blocks-schema.sql
             relativeToChangelogFile: false
             splitStatements: true
             stripComments: true
   - changeSet:
-      id: 009-create-outbox-schema
-      author: chathub
+      id: 007
+      author: default
       changes:
         - sqlFile:
-            path: db/changelog/009-create-outbox-schema.sql
+            path: db/changelog/007-create-outbox-schema.sql
             relativeToChangelogFile: false
             splitStatements: true
             stripComments: true
   - changeSet:
-      id: 010-create-device-registration-schema
-      author: chathub
+      id: 008
+      author: default
       changes:
         - sqlFile:
-            path: db/changelog/010-create-device-registration-schema.sql
+            path: db/changelog/008-create-device-registration-schema.sql
             relativeToChangelogFile: false
             splitStatements: true
             stripComments: true

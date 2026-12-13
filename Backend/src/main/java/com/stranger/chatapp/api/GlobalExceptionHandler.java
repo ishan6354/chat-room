@@ -1,3 +1,13 @@
+/**
+ * Provides centralized exception handling for all REST API controllers.
+ * Catches application-specific and validation exceptions, converts them
+ * into standardized ApiError responses with appropriate HTTP status codes,
+ * and logs unexpected exceptions before returning an internal server error.
+ */
+
+
+
+
 package com.stranger.chatapp.api;
 
 

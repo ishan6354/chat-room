@@ -1,3 +1,14 @@
+/**
+ * Handles the creation and validation of JWT (JSON Web Tokens).
+ * Generates signed access tokens containing user information and expiration
+ * details, and verifies incoming tokens to extract the authenticated user's
+ * identity and email.
+ */
+
+
+
+
+
 package com.stranger.chatapp.security;
 
 

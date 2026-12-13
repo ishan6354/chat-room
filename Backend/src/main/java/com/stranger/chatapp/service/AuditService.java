@@ -1,3 +1,13 @@
+/**
+ * Handles the creation and persistence of audit events.
+ * Records user actions along with the associated resource information
+ * and metadata, converting metadata maps into JSON before storing them
+ * in the database.
+ */
+
+
+
+
 package com.stranger.chatapp.service;
 
 import com.stranger.chatapp.domain.AuditEvent;

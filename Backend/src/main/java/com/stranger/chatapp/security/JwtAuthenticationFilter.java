@@ -1,3 +1,15 @@
+/**
+ * Intercepts incoming HTTP requests to authenticate users using JWT access tokens.
+ * Extracts the Bearer token from the Authorization header, validates it through
+ * JwtService, and stores the authenticated user's identity in Spring Security's
+ * SecurityContext so that downstream components can identify the current user.
+ * Clears the security context if the token is invalid and continues the filter chain.
+ */
+
+
+
+
+
 package com.stranger.chatapp.security;
 
 import jakarta.servlet.FilterChain;

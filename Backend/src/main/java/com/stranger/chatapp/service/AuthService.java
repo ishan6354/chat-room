@@ -1,3 +1,13 @@
+/**
+ * Handles user authentication and account registration.
+ * Registers new users with securely hashed passwords, records registration
+ * events for auditing, and authenticates existing users by validating
+ * their credentials and issuing JWT access tokens.
+ */
+
+
+
+
 package com.stranger.chatapp.service;
 
 

@@ -35,6 +35,17 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder(12);
     }
 
+
+
+
+    /**
+     * Configures Cross-Origin Resource Sharing (CORS) for the application.
+     * Defines which frontend origins, HTTP methods, and request headers are
+     * allowed to access the API, specifies which response headers are exposed
+     * to clients, enables credentials, and caches preflight responses for one hour.
+     */
+
+
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         var configuration = new CorsConfiguration();
@@ -53,6 +64,16 @@ public class SecurityConfig {
         return source;
     }
 
+
+    /**
+     * Configures the application's Spring Security filter chain.
+     * Disables CSRF protection, enables CORS, configures stateless session
+     * management, defines public and protected API endpoints, requires
+     * authentication for all other requests, and registers the JWT
+     * authentication filter before the username-password authentication filter.
+     */
+
+
     @Bean
     SecurityFilterChain securityFilterChain(
             HttpSecurity http, JwtAuthenticationFilter jwtAuthenticationFilter) {
@@ -63,7 +84,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**", "/ws/**", "/test/**").permitAll()
                         .requestMatchers("/", "/index.html", "/demo.css", "/demo.js").permitAll()
-                        .requestMatchers("/actuator/heath/**", "/actuator/info").permitAll()
+                        .requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .anyRequest().authenticated()
                 ).addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)

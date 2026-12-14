@@ -1,8 +1,6 @@
 package com.stranger.chatapp.api;
 
-import com.stranger.chatapp.api.dto.MessagePageResponse;
-import com.stranger.chatapp.api.dto.MessageResponse;
-import com.stranger.chatapp.api.dto.SendMessageRequest;
+import com.stranger.chatapp.api.dto.*;
 import com.stranger.chatapp.security.CurrentUser;
 import com.stranger.chatapp.service.MessageService;
 import jakarta.validation.Valid;

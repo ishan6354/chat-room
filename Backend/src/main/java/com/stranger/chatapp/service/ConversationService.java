@@ -4,6 +4,8 @@ package com.stranger.chatapp.service;
 import com.stranger.chatapp.api.dto.*;
 import com.stranger.chatapp.domain.Conversation;
 import com.stranger.chatapp.domain.ConversationMember;
+import com.stranger.chatapp.domain.Message;
+import com.stranger.chatapp.domain.UserAccount;
 import com.stranger.chatapp.domain.enums.ConversationType;
 import com.stranger.chatapp.domain.enums.MemberRole;
 import com.stranger.chatapp.exception.ConflictException;
@@ -16,10 +18,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
@@ -59,6 +59,17 @@ public class ConversationService {
 
         var users = userAccountRepository.findAllById(memberIds);
 
+// users will contain the actual UserAccount objects retrieved from the database.
+//
+// Example:
+// [
+//     UserAccount(id = "user-101", email = "ishan@gmail.com"),
+//     UserAccount(id = "user-102", email = "alice@gmail.com"),
+//     UserAccount(id = "user-103", email = "bob@gmail.com")
+// ]
+//
+// These are complete UserAccount objects, not just IDs.
+
         if (users.size() != memberIds.size()) {
             throw new NotFoundException("One or more conversation members do not exist");
         }
@@ -71,6 +82,20 @@ public class ConversationService {
                 )
         );
 
+// Suppose request.type() = GROUP
+// request.title() = "Project Team"
+//
+// A new Conversation object is created and saved in the database.
+//
+// conversation will look something like:
+//
+// Conversation {
+//     id = "conv-501",              // Generated UUID
+//     type = GROUP,
+//     title = "Project Team",
+//     createdBy = "user-101"
+// }
+
         var members = memberIds.stream()
                 .map(memberId -> new ConversationMember(
                         conversation.getId(),
@@ -80,16 +105,50 @@ public class ConversationService {
                                 : MemberRole.MEMBER
                 )).toList();
 
+// Creates a ConversationMember object for every user.
+//
+// members will look like:
+//
+// [
+//     ConversationMember {
+//         conversationId = "conv-501",
+//         userId = "user-101",
+//         role = OWNER
+//     },
+//
+//     ConversationMember {
+//         conversationId = "conv-501",
+//         userId = "user-102",
+//         role = MEMBER
+//     },
+//
+//     ConversationMember {
+//         conversationId = "conv-501",
+//         userId = "user-103",
+//         role = MEMBER
+//     }
+// ]
+//
+
         var recipientIds = members.stream().map(ConversationMember::getUserId).toList();
+
+// Extracts only the user IDs from the members list.
+//
+// recipientIds will look like:
+//
+// [
+//     "user-101",
+//     "user-102",
+//     "user-103"
+// ]
+//
 
         convMemberRepository.saveAll(members);
 
         if (request.type() == ConversationType.GROUP) {
-            var creatorName = users.stream()
-                    .filter(user -> user.getId().equals(creatorId))
-                    .findFirst()
-                    .orElseThrow(() -> new NotFoundException("Creator not found"))
-                    .getDisplayName();
+            var usersById = users.stream()
+                    .collect(Collectors.toMap(UserAccount::getId, Function.identity()));
+            var creatorName = usersById.get(creatorId).getDisplayName();
 
 
             messageService.sendSystemMessage(

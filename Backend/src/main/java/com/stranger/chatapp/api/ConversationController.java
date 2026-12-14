@@ -1,10 +1,10 @@
 package com.stranger.chatapp.api;
 
 
-import com.stranger.chatapp.api.dto.AddMemberRequest;
-import com.stranger.chatapp.api.dto.ConversationResponse;
-import com.stranger.chatapp.api.dto.CreateConversationRequest;
-import com.stranger.chatapp.api.dto.UpdateConversationRequest;
+import com.stranger.chatapp.api.dto.request.AddMemberRequest;
+import com.stranger.chatapp.api.dto.response.ConversationResponse;
+import com.stranger.chatapp.api.dto.request.CreateConversationRequest;
+import com.stranger.chatapp.api.dto.request.UpdateConversationRequest;
 import com.stranger.chatapp.security.CurrentUser;
 import com.stranger.chatapp.service.ConversationService;
 import jakarta.validation.Valid;

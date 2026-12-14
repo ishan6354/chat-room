@@ -1,7 +1,12 @@
 package com.stranger.chatapp.service;
 
 
-import com.stranger.chatapp.api.dto.*;
+import com.stranger.chatapp.api.dto.request.AddMemberRequest;
+import com.stranger.chatapp.api.dto.request.CreateConversationRequest;
+import com.stranger.chatapp.api.dto.request.UpdateConversationRequest;
+import com.stranger.chatapp.api.dto.response.ConversationMemberResponse;
+import com.stranger.chatapp.api.dto.response.ConversationResponse;
+import com.stranger.chatapp.api.dto.response.MemberResponse;
 import com.stranger.chatapp.domain.Conversation;
 import com.stranger.chatapp.domain.ConversationMember;
 import com.stranger.chatapp.domain.Message;

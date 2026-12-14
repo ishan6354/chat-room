@@ -1,4 +1,4 @@
-package com.stranger.chatapp.api.dto;
+package com.stranger.chatapp.api.dto.response;
 
 import java.time.Instant;
 import java.util.UUID;

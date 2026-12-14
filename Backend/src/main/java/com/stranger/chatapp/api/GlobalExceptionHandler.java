@@ -11,8 +11,8 @@
 package com.stranger.chatapp.api;
 
 
-import com.stranger.chatapp.api.dto.ApiError;
-import com.stranger.chatapp.api.dto.FieldViolation;
+import com.stranger.chatapp.api.dto.response.ApiError;
+import com.stranger.chatapp.api.dto.response.FieldViolation;
 import com.stranger.chatapp.exception.ConflictException;
 import com.stranger.chatapp.exception.ForbiddenException;
 import com.stranger.chatapp.exception.NotFoundException;

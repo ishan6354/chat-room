@@ -1,7 +1,7 @@
 package com.stranger.chatapp.service;
 
-import com.stranger.chatapp.api.dto.ReceiptRequest;
-import com.stranger.chatapp.api.dto.ReceiptResponse;
+import com.stranger.chatapp.api.dto.request.ReceiptRequest;
+import com.stranger.chatapp.api.dto.response.ReceiptResponse;
 import com.stranger.chatapp.domain.ConversationMember;
 import com.stranger.chatapp.domain.enums.ReceiptType;
 import com.stranger.chatapp.exception.ForbiddenException;
@@ -17,8 +17,6 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.time.Instant;
 import java.util.UUID;
-
-import static com.stranger.chatapp.domain.enums.ReceiptState.DELIVERED;
 
 @Service
 @RequiredArgsConstructor

@@ -1,6 +1,5 @@
-package com.stranger.chatapp.api.dto;
+package com.stranger.chatapp.api.dto.response;
 
-import com.stranger.chatapp.domain.enums.MemberRole;
 import com.stranger.chatapp.domain.enums.MessageType;
 import com.stranger.chatapp.domain.enums.ReceiptState;
 

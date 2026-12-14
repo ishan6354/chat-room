@@ -11,9 +11,9 @@
 package com.stranger.chatapp.service;
 
 
-import com.stranger.chatapp.api.dto.AuthResponse;
-import com.stranger.chatapp.api.dto.LoginRequest;
-import com.stranger.chatapp.api.dto.RegisterRequest;
+import com.stranger.chatapp.api.dto.response.AuthResponse;
+import com.stranger.chatapp.api.dto.request.LoginRequest;
+import com.stranger.chatapp.api.dto.request.RegisterRequest;
 import com.stranger.chatapp.domain.UserAccount;
 import com.stranger.chatapp.exception.ConflictException;
 import com.stranger.chatapp.exception.ForbiddenException;

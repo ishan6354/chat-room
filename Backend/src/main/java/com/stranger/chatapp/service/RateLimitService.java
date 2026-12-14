@@ -22,7 +22,7 @@ public class RateLimitService {
 
     public RateLimitService(
             StringRedisTemplate stringRedisTemplate,
-            @Value("${chathub.rate-limit.messages-per-minute}")
+            @Value("${chatapp.rate-limit.messages-per-minute}")
             int messagePerMinute) {
         this.stringRedisTemplate = stringRedisTemplate;
         this.messagePerMinute = messagePerMinute;

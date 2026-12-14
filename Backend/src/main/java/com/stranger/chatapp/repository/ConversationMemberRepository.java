@@ -1,7 +1,7 @@
 package com.stranger.chatapp.repository;
 
-import com.stranger.chatapp.api.dto.ConversationMemberResponse;
-import com.stranger.chatapp.api.dto.MemberResponse;
+import com.stranger.chatapp.api.dto.response.ConversationMemberResponse;
+import com.stranger.chatapp.api.dto.response.MemberResponse;
 import com.stranger.chatapp.domain.ConversationMember;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

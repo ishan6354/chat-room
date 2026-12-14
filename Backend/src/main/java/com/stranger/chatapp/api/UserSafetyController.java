@@ -1,7 +1,7 @@
 package com.stranger.chatapp.api;
 
-import com.stranger.chatapp.api.dto.BlockStatusResponse;
-import com.stranger.chatapp.api.dto.BlockUserRequest;
+import com.stranger.chatapp.api.dto.response.BlockStatusResponse;
+import com.stranger.chatapp.api.dto.request.BlockUserRequest;
 import com.stranger.chatapp.security.CurrentUser;
 import com.stranger.chatapp.service.UserSafetyService;
 import jakarta.validation.Valid;

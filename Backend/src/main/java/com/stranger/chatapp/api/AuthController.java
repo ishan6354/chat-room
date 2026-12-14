@@ -1,8 +1,8 @@
 package com.stranger.chatapp.api;
 
-import com.stranger.chatapp.api.dto.AuthResponse;
-import com.stranger.chatapp.api.dto.LoginRequest;
-import com.stranger.chatapp.api.dto.RegisterRequest;
+import com.stranger.chatapp.api.dto.response.AuthResponse;
+import com.stranger.chatapp.api.dto.request.LoginRequest;
+import com.stranger.chatapp.api.dto.request.RegisterRequest;
 import com.stranger.chatapp.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

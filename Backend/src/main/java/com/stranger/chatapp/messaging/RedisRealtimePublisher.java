@@ -25,15 +25,34 @@ public class RedisRealtimePublisher {
     }
 
     public void publish(RealtimeEvent event) {
+
         try {
+
+            // Redis will receive JSON string, not the Java object itself.
             var payload = objectMapper.writeValueAsString(event);
 
+
+            // Publish the JSON payload to the configured Redis Pub/Sub channel.
+            //
+            // channel = The Redis channel where we want to publish the event.
+            // payload = The JSON message we want to publish.
+            //
+            // Redis receives a PUBLISH command and broadcasts this message
+            // to all subscribers currently listening to this channel.
+            //
+            // Our RedisMessageListenerContainer has registered
+            // RedisRealtimeSubscriber as a listener for this channel.
+            //
+            // When Redis delivers the message, the subscriber's onMessage()
+            // method gets invoked.
+            //
+            // IMPORTANT: This does NOT store the event in Redis.
+            // Redis Pub/Sub only broadcasts messages to active subscribers.
             redisTemplate.convertAndSend(channel, payload);
+
         } catch (JacksonException exception) {
             throw new IllegalStateException(
                     "Could not serialize realtime event", exception);
         }
     }
-
-    // REDIS PUBLISH chathub:realtime "dsdsdsdsd...s........"
 }

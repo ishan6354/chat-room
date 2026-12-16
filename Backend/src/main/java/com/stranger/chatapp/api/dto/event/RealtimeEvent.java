@@ -1,5 +1,7 @@
 package com.stranger.chatapp.api.dto.event;
 
+import com.stranger.chatapp.domain.enums.EventType;
+
 import java.time.Instant;
 import java.util.UUID;
 

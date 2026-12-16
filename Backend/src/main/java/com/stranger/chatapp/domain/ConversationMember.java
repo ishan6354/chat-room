@@ -44,7 +44,7 @@ public class ConversationMember {
         this.conversationId = conversationId;
         this.userId = userId;
         this.role = role;
-        this.lastReadSequence = 0;
+        this.lastReadSequence = 0L;
     }
 
     @PrePersist

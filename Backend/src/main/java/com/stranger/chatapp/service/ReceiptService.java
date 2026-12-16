@@ -1,14 +1,19 @@
 package com.stranger.chatapp.service;
 
+import com.stranger.chatapp.api.dto.event.RealtimeEvent;
 import com.stranger.chatapp.api.dto.request.ReceiptRequest;
 import com.stranger.chatapp.api.dto.response.ReceiptResponse;
 import com.stranger.chatapp.domain.ConversationMember;
+import com.stranger.chatapp.domain.OutboxEvent;
+import com.stranger.chatapp.domain.enums.EventType;
 import com.stranger.chatapp.domain.enums.ReceiptType;
+import com.stranger.chatapp.domain.enums.ResourceType;
 import com.stranger.chatapp.exception.ForbiddenException;
 import com.stranger.chatapp.exception.NotFoundException;
 import com.stranger.chatapp.repository.ConversationMemberRepository;
 import com.stranger.chatapp.repository.MessageReceiptRepository;
 import com.stranger.chatapp.repository.MessageRepository;
+import com.stranger.chatapp.repository.OutboxRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

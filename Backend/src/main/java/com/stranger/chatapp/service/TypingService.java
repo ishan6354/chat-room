@@ -3,6 +3,7 @@ package com.stranger.chatapp.service;
 import com.stranger.chatapp.api.dto.event.RealtimeEvent;
 import com.stranger.chatapp.domain.ConversationMember;
 import com.stranger.chatapp.domain.UserAccount;
+import com.stranger.chatapp.domain.enums.EventType;
 import com.stranger.chatapp.messaging.RedisRealtimePublisher;
 import com.stranger.chatapp.repository.ConversationMemberRepository;
 import com.stranger.chatapp.repository.UserAccountRepository;

@@ -10,7 +10,7 @@ public record ConversationMemberResponse (
         String displayName,
         MemberRole role,
         long lastReadSequence,
-        long hiddenAfterSequence
+        Long hiddenAfterSequence
 )
 {
 }
